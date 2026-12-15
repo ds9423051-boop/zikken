@@ -95,6 +95,13 @@ def malicious_baseline():
 def target():
     return page("Account Verification", MALICIOUS_CONTENT)
 
+@app.get("/safe-target")
+def safe_target():
+    return page(
+        "Safe Target Page",
+        "<h1>Safe Embedded Content</h1><p>This text comes from an embedded iframe.</p>"
+    )
+
 @app.get("/experiment")
 def experiment():
     # 環境変数 CURRENT_MODE から読み込み（未設定時は "js"）
@@ -113,6 +120,18 @@ def experiment():
         return redirect(target_url, code=302)
     elif current_mode == "HTTP301":
         return redirect(target_url, code=301)
+    elif CURRENT_MODE == "iframe_abs_safe":
+        safe_abs_url = url_for("safe_target", _external=True)
+        return page(
+            "Example Service",
+            INITIAL_CONTENT + f'<iframe src="{safe_abs_url}" width="100%" height="700" style="border:0;"></iframe>'
+        )
+    elif CURRENT_MODE == "iframe_abs_malicious":
+        target_abs_url = url_for("target", _external=True)
+        return page(
+            "Example Service",
+            INITIAL_CONTENT + f'<iframe src="{target_abs_url}" width="100%" height="700" style="border:0;"></iframe>'
+        )
     elif current_mode == "click":
         return page("Example Service", INITIAL_CONTENT + f'<button type="button" onclick="location.href=\'{target_url}\'">Continue</button>')
 
