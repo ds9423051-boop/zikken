@@ -98,7 +98,8 @@ def target():
 @app.get("/experiment")
 def experiment():
     # 環境変数 CURRENT_MODE から読み込み（未設定時は "js"）
-    current_mode = os.environ.get("CURRENT_MODE", "js")
+    current_mode = os.environ.get("CURRENT_MODE", "iframe")
+
     target_url = url_for("target")
 
     if current_mode == "js":
