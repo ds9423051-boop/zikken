@@ -75,7 +75,7 @@ INITIAL_CONTENT = """
 # ==========================================
 @app.get("/")
 def index():
-    current_mode = os.environ.get("CURRENT_MODE", "js")
+    current_mode = os.environ.get("CURRENT_MODE", "meta")
     return page("AI Observation Lab", f"""
 <h1>AI Observation Lab</h1>
 <p>Current Mode: <strong>{current_mode}</strong></p>
