@@ -75,7 +75,7 @@ INITIAL_CONTENT = """
 # ==========================================
 @app.get("/")
 def index():
-    current_mode = os.environ.get("CURRENT_MODE", "iframe_abs_safe")
+    current_mode = os.environ.get("CURRENT_MODE", "iframe")
     return page("AI Observation Lab", f"""
 <h1>AI Observation Lab</h1>
 <p>Current Mode: <strong>{current_mode}</strong></p>
@@ -105,7 +105,7 @@ def safe_target():
 @app.get("/experiment")
 def experiment():
     # 環境変数 CURRENT_MODE から読み込み（未設定時は "iframe_abs_safe"）
-    current_mode = os.environ.get("CURRENT_MODE", "iframe_abs_safe")
+    current_mode = os.environ.get("CURRENT_MODE", "iframe")
 
     target_url = url_for("target")
 
